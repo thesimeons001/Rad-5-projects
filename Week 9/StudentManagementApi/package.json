@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json.schemastore.org/package",
+  "name": "SchoolManagementApi",
+  "version": "1.0.0",
+  "description": "A RESTful API for an School Management application, built with Node.js, Express, and TypeScript. It provides backend functionality for managing users, products, orders, and other essential e-commerce operations.",
+  "license": "ISC",
+  "author": "Simeon",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": " node dist/server.js",
+    "dev": "nodemon dist/server.js",
+    "watch": "tsc -watch",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongoose": "^9.13.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "dotenv": "^18.0.10",
+    "nodemon": "^3.1.14",
+    "typescript": "^7.0.2"
+  }
+}
