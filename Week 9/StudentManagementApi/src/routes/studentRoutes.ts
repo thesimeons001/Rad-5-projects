@@ -1,32 +1,64 @@
 import { Router } from "express";
+
+import {
+    createStudent,
+    getStudents,
+    getStudentById,
+    updateStudent,
+    deleteStudent
+} from "../Controllers/studentController.js";
+
 import {
     studentSchema,
     updateStudentSchema
 } from "../schemas/studentSchema.js";
 
 import { validateStudent } from "../middleware/validateStudent.js";
-import {
-  createStudent,
-  getStudents,
-  getStudentById,
-  updateStudent,
-  deleteStudent,
-} from "../Controllers/studentController.js";
+import { authenticate } from "../middleware/authenticate.js";
+import { authorize } from "../middleware/authorize.role.js";
 
 const router = Router();
- 
-router.post("/", createStudent);
-router.get("/", getStudents);
-router.get("/:id", getStudentById);
-router.patch("/:id", updateStudent);
-router.delete("/:id", deleteStudent);
-router.post("/", validateStudent(studentSchema), createStudent);
 
-router.get("/", getStudents);
+// Create student
+router.post(
+    "/",
+    authenticate,
+    authorize("admin", "teacher"),
+    validateStudent(studentSchema),
+    createStudent
+);
 
-router.get("/:id", getStudentById);
+// Get all students
+router.get(
+    "/",
+    authenticate,
+    authorize("admin", "teacher"),
+    getStudents
+);
 
-router.patch("/:id", validateStudent(updateStudentSchema), updateStudent);
+// Get student by ID
+router.get(
+    "/:id",
+    authenticate,
+    authorize("admin", "teacher"),
+    getStudentById
+);
 
-router.delete("/:id", deleteStudent);
+// Update student
+router.patch(
+    "/:id",
+    authenticate,
+    authorize("admin", "teacher"),
+    validateStudent(updateStudentSchema),
+    updateStudent
+);
+
+// Delete student
+router.delete(
+    "/:id",
+    authenticate,
+    authorize("admin"),
+    deleteStudent
+);
+
 export default router;

@@ -1,58 +1,42 @@
-import mongoose, { Schema } from "mongoose";
+import mongoose, { Schema, Document } from "mongoose";
 
-const studentInfo = new Schema(
-  {
-    firstName: {
-      type: String,
-      required: true,
-      trim: true,
-    },
+export interface IUser extends Document {
+    name: string;
+    email: string;
+    password: string;
+    role: "admin" | "teacher" | "student";
+}
 
-    lastName: {
-      type: String,
-      required: true,
-      trim: true,
-    },
+const userSchema = new Schema<IUser>(
+    {
+        name: {
+            type: String,
+            required: true,
+            trim: true
+        },
 
-    email: {
-      type: String,
-      required: true,
-      unique: true,
-      lowercase: true,
-      trim: true,
-    },
+        email: {
+            type: String,
+            required: true,
+            unique: true,
+            lowercase: true,
+            trim: true
+        },
 
-    age: {
-      type: Number,
-      required: true,
-      min: 1,
-      max: 100,
-    },
+        password: {
+            type: String,
+            required: true
+        },
 
-    gender: {
-      type: String,
-      enum: ["male", "female"],
-      required: true,
+        role: {
+            type: String,
+            enum: ["admin", "teacher", "student"],
+            default: "student"
+        }
     },
-
-    course: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-
-    registrationNumber: {
-      type: String,
-      required: true,
-      unique: true,
-      trim: true,
-    },
-  },
-  {
-    timestamps: true,
-  }
+    { timestamps: true }
 );
 
-const Student = mongoose.model("Student", studentInfo);
+const User = mongoose.model<IUser>("User", userSchema);
 
-export default Student;
+export default User;
